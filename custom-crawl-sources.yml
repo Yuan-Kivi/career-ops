@@ -1,0 +1,89 @@
+# Custom Crawl Sources Configuration
+# 用于定义需要爬取的自定义网站列表
+#
+# 配置说明:
+#   - name: 显示名称
+#   - url: 职位列表页URL
+#   - type: 网站类型 (generic/greenhouse/ashby/lever/workable)
+#   - selectors: CSS选择器 (仅 generic 类型需要)
+#   - title_filter: 与 portals.yml 共享 title_filter
+#
+# 使用方式:
+#   1. 复制此文件到 custom-crawl-sources.yml
+#   2. 添加你的目标网站URL和选择器
+#   3. 运行: node custom-crawl.mjs
+#   4. 新职位会自动添加到 data/pipeline.md
+
+# -- Title filter (与 portals.yml 共享) --
+title_filter:
+  positive:
+    - "AI"
+    - "ML"
+    - "LLM"
+    - "Agent"
+    - "Engineer"
+    - "Developer"
+    - "Solutions Architect"
+    - "Forward Deployed"
+  negative:
+    - "Junior"
+    - "Intern"
+    - ".NET"
+    - "Java "
+    - "PHP"
+    - "Ruby"
+
+# -- Custom crawl sources --
+sources:
+  # 示例: Greenhouse API 方式
+  - name: Example Corp (Greenhouse)
+    url: https://job-boards.greenhouse.io/example
+    company: Example Corp
+    type: greenhouse
+    enabled: false
+    notes: "使用 Greenhouse API，无需选择器"
+
+  # 示例: Ashby 方式
+  - name: Example AI (Ashby)
+    url: https://jobs.ashbyhq.com/example
+    company: Example AI
+    type: ashby
+    enabled: false
+    notes: "使用 Ashby API，无需选择器"
+
+  # 示例: Lever 方式
+  - name: Example Labs (Lever)
+    url: https://jobs.lever.co/example
+    company: Example Labs
+    type: lever
+    enabled: false
+    notes: "使用 Lever API，无需选择器"
+
+  # 示例: 通用网站 (需要CSS选择器)
+  - name: Example Jobs Board
+    url: https://www.example.com/careers
+    company: Example Company
+    type: generic
+    selectors:
+      list_container: ".job-listings, .careers-list, [data-jobs]"
+      job_item: ".job-card, .listing-item, article.job"
+      job_title: "h2, h3, .title"
+      job_url: "a[href*='/job/'], a[href*='/careers/']"
+      job_location: ".location, .geo"
+    enabled: false
+    notes: "需要根据实际页面结构调整CSS选择器"
+
+  # 示例: Wellfound (AngelList) 方式
+  - name: Wellfound AI Roles
+    url: https://wellfound.com/jobs?role=engineering&track=ai-ml
+    company: ""
+    type: wellfound
+    enabled: false
+    notes: "使用 Wellfound API"
+
+# -- Scan settings --
+scan:
+  concurrency: 5
+  timeout_ms: 15000
+  retry_count: 2
+  user_agent: "Career-Ops/1.0 (job scraper)"
